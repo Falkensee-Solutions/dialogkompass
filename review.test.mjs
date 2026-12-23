@@ -5,6 +5,12 @@ import { recordReview, validateBatch, timeBudget, swipeDirection } from './revie
 
 const examples = JSON.parse(readFileSync(new URL('./examples.json', import.meta.url), 'utf8'));
 
+test('accepts Decision-1.1 cards without changing their model attribution', () => {
+  const card = structuredClone(examples.cards[0]);
+  card.model.deployment = 'Decision-1.1';
+  assert.equal(validateBatch({ version: 1, cards: [card] })[0].model.deployment, 'Decision-1.1');
+});
+
 test('validates actual example distributions and rejects duplicate IDs', () => {
   assert.equal(validateBatch(examples).length, 3);
   assert.throws(() => validateBatch(examples, examples.cards), /Doppelte Karten-ID/);

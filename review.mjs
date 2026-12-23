@@ -33,7 +33,7 @@ export function validateBatch(batch, existing = []) {
     if (ids.has(card.id)) throw new Error(`Doppelte Karten-ID: ${card.id}`);
     ids.add(card.id);
     if (card.model?.status === 'unavailable' && text(card.model.reason)) continue;
-    if (card.model?.status !== 'scored' || card.model.deployment !== 'Decision-1' || !text(card.model.rubric)) {
+    if (card.model?.status !== 'scored' || !['Decision-1', 'Decision-1.1'].includes(card.model.deployment) || !text(card.model.rubric)) {
       throw new Error(`Decision-1-Status oder Maßstab fehlt: ${card.id}`);
     }
     for (const [dimension, options] of Object.entries(labels)) {

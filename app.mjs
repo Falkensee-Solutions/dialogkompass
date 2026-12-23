@@ -114,7 +114,7 @@ async function start() {
     $('position').textContent = `Karte ${index + 1} / ${cards.length}`;
     $('completed').textContent = `${Object.keys(data.reviews).length} bewertet`;
     $('excerpt').textContent = card.text;
-    $('source').textContent = `${card.source.title} · ${card.source.locator}`;
+    $('source').textContent = [card.source.title, card.source.locator, card.source.copyright].filter(Boolean).join(' · ');
     for (const input of $('review').querySelectorAll('input')) {
       input.checked = input.value === review?.final[input.name];
     }
