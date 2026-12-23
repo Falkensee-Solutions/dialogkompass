@@ -10,23 +10,42 @@
 <body>
   <header><span>FORUM DIALOG / LESEWERKSTATT</span><h1>Dialogkompass</h1></header>
   <main>
+    <div class="pace">
+      <label for="pace">Tempo</label>
+      <select id="pace">
+        <option value="slow">Langsam</option>
+        <option value="medium" selected>Mittel</option>
+        <option value="fast">Schnell</option>
+        <option value="off">Ohne Zeitlimit</option>
+      </select>
+      <button type="button" id="clock-toggle">Zeit starten</button>
+    </div>
     <div class="progress"><p id="position"></p><p id="completed"></p></div>
-    <article class="card" aria-labelledby="card-title">
+    <div id="clock" class="clock" hidden>
+      <progress id="time-bar" aria-label="Verbleibende Lese- und Entscheidungszeit"></progress>
+      <span id="seconds"></span>
+    </div>
+    <article class="card" id="card" aria-labelledby="card-title">
       <h2 id="card-title" tabindex="-1">Textabschnitt</h2>
       <blockquote id="excerpt"></blockquote>
       <p id="source"></p>
     </article>
-    <form id="review">
+    <section id="swipe" aria-labelledby="question">
+      <h2 id="question" tabindex="-1"></h2>
+      <p id="swipe-hint"></p>
+      <div class="choices" id="directions"></div>
+    </section>
+    <form id="review" hidden>
       <fieldset><legend>1. Wie gut passt der Text zur Mission?</legend><div id="fit" class="choices"></div></fieldset>
       <fieldset><legend>2. Wie relevant ist der Inhalt für unsere Arbeit?</legend><div id="relevance" class="choices"></div></fieldset>
-      <button type="submit" id="submit" class="primary">Urteil abgeben</button>
+      <button type="submit" class="primary">Endurteil speichern</button>
     </form>
     <section id="comparison" class="comparison" hidden aria-labelledby="comparison-title">
       <h2 id="comparison-title" tabindex="-1">Vorbewertung von Decision‑1</h2>
       <div id="model"></div>
       <p id="history"></p>
     </section>
-    <nav aria-label="Karten"><button id="previous" type="button">← Zurück</button><button id="next" type="button">Weiter →</button></nav>
+    <nav aria-label="Karten"><button id="previous" type="button">← Zurück</button><button id="next" type="button">Weiter →</button><button id="restart" type="button" hidden>Zum Anfang</button></nav>
     <p id="status" role="status"></p>
     <details>
       <summary>Bewertungsmaßstab</summary>

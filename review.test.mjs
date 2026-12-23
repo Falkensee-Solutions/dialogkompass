@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { recordReview, validateBatch } from './review.mjs';
+import { recordReview, validateBatch, timeBudget, swipeDirection } from './review.mjs';
 
 const examples = JSON.parse(readFileSync(new URL('./examples.json', import.meta.url), 'utf8'));
 
@@ -25,4 +25,22 @@ test('revision preserves the original answers and rejects incomplete reviews', (
   assert.deepEqual(revised.initial, { fit: 'voll', relevance: 'hoch', timestamp: '2026-01-01' });
   assert.deepEqual(revised.final, { fit: 'teil', relevance: 'gering', timestamp: '2026-01-02' });
   assert.throws(() => recordReview(first, { fit: 'voll' }, '2026-01-03'), /beide Kriterien/);
+});
+
+test('reading budget counts Unicode letters and scales with pace and length', () => {
+  const sample = 'Ä ößé漢! 123 '.repeat(10);
+  assert.equal(timeBudget(sample, 'slow'), 11000);
+  assert.equal(timeBudget(sample, 'medium'), 9000);
+  assert.equal(timeBudget(sample, 'fast'), 8000);
+  assert.equal(timeBudget(sample.repeat(2), 'fast'), 10000);
+  assert.equal(timeBudget(sample, 'off'), 0);
+});
+
+test('swipes distinguish the three directions without accepting taps, upward scroll or ambiguous diagonals', () => {
+  assert.equal(swipeDirection(-80, 20), 'left');
+  assert.equal(swipeDirection(52, -10), 'right');
+  assert.equal(swipeDirection(18, 65), 'down');
+  for (const [x, y] of [[20, 20], [0, -80], [60, 60], [51, 0]]) {
+    assert.equal(swipeDirection(x, y), null);
+  }
 });

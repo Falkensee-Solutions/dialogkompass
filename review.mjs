@@ -5,6 +5,22 @@ export const labels = Object.freeze({
 
 const text = value => typeof value === 'string' && value.trim().length > 0;
 
+const rates = { slow: 10, medium: 17, fast: 25 };
+
+export function timeBudget(text, pace) {
+  if (pace === 'off') return 0;
+  const letters = (text.match(/\p{L}/gu) ?? []).length;
+  return (6 + Math.ceil(letters / rates[pace])) * 1000;
+}
+
+export function swipeDirection(dx, dy) {
+  if (Math.abs(dx) >= 52 && Math.abs(dx) >= Math.abs(dy) * 1.25) {
+    return dx < 0 ? 'left' : 'right';
+  }
+  if (dy >= 52 && dy >= Math.abs(dx) * 1.25) return 'down';
+  return null;
+}
+
 export function validateBatch(batch, existing = []) {
   if (batch?.version !== 1 || !Array.isArray(batch.cards) || !batch.cards.length) {
     throw new Error('Erwartet wird ein Kartenpaket der Version 1 mit mindestens einer Karte.');

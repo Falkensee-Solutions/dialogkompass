@@ -5,6 +5,19 @@ Mobile Kartenbewertung für Forum Dialog. Die öffentlich beschriebene Ausrichtu
 sind im Bewertungsmaßstab der Seite getrennt dargestellt. Der Export bewahrt
 Ersturteil, Endurteil und die zugehörigen Modellverteilungen mit Quellenangaben.
 
+## Spielen
+
+- Die Karte zweimal wischen: erst Missionspassung, dann Relevanz. Links steht für
+  die niedrigste, unten für die mittlere und rechts für die höchste Stufe. Dieselben
+  Optionen lassen sich auch per Tastatur oder Antippen auswählen.
+- Mit **Zeit starten** beginnt die Runde. Die zwei Antworten teilen sich pro Karte
+  ein Zeitbudget von 6 Sekunden plus der aufgerundeten Lesezeit (10, 17 oder 25
+  Buchstaben pro Sekunde für langsam, mittel oder schnell). Leerzeichen, Satzzeichen
+  und Ziffern zählen nicht. Der Timer lässt sich pausieren oder ausschalten.
+- Bei Ablauf wird auch ein Teilurteil verworfen und zur nächsten Karte gewechselt.
+  Nach zwei Antworten stoppt die Uhr für den Decision-1-Vergleich. Mit **Weiter**
+  geht die Runde auf der nächsten unbewerteten Karte weiter. Urteile bleiben gespeichert.
+
 ## Lokal öffnen und veröffentlichen
 
 - `python3 -m http.server --bind 127.0.0.1 8000` starten, dann `http://127.0.0.1:8000` öffnen.
