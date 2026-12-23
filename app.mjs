@@ -124,6 +124,8 @@ async function start() {
     if (canChoose()) renderQuestion();
     $('previous').disabled = index === 0;
     $('next').disabled = index === cards.length - 1;
+    $('skip').textContent = cards.length > index + 1 ? 'Überspringen →' : 'Runde beenden';
+    $('skip').hidden = !canChoose();
     $('restart').hidden = index !== cards.length - 1 || (!review && !finished);
     $('comparison').hidden = !review;
     $('model').replaceChildren();
@@ -245,6 +247,21 @@ async function start() {
   }
   $('previous').addEventListener('click', () => go(-1));
   $('next').addEventListener('click', () => go(1));
+  $('skip').addEventListener('click', () => {
+    if (finished) return;
+    if (index + 1 < cards.length) {
+      go(1);
+      message('Karte übersprungen.');
+    } else {
+      stopClock();
+      resetGesture();
+      draft = {};
+      finished = true;
+      render();
+      message('Runde beendet.');
+      $('restart').focus();
+    }
+  });
   $('restart').addEventListener('click', () => {
     roundRunning = pace.value !== 'off';
     go(-index);

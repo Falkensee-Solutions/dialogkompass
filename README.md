@@ -17,6 +17,8 @@ Ersturteil, Endurteil und die zugehörigen Modellverteilungen mit Quellenangaben
 - Bei Ablauf wird auch ein Teilurteil verworfen und zur nächsten Karte gewechselt.
   Nach zwei Antworten stoppt die Uhr für den Decision-1-Vergleich. Mit **Weiter**
   geht die Runde auf der nächsten unbewerteten Karte weiter. Urteile bleiben gespeichert.
+- **Überspringen** lässt eine Karte ohne Urteil aus; bereits bewertete Karten
+  behalten ihr Ersturteil, wenn man zurückgeht.
 
 ## Lokal öffnen und veröffentlichen
 
