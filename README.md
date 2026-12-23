@@ -1,0 +1,37 @@
+# Dialogkompass
+
+Mobile Kartenbewertung für Forum Dialog. Die öffentlich beschriebene Ausrichtung
+([Über uns](https://www.forumdialog.org/ueber-uns/)) und die ergänzenden Prioritäten
+sind im Bewertungsmaßstab der Seite getrennt dargestellt. Der Export bewahrt
+Ersturteil, Endurteil und die zugehörigen Modellverteilungen mit Quellenangaben.
+
+## Lokal öffnen und veröffentlichen
+
+- `python3 -m http.server --bind 127.0.0.1 8000` starten, dann `http://127.0.0.1:8000` öffnen.
+- `node --test` prüft das Importformat und die getrennte Speicherung beider Urteile.
+- Auf GitHub: **Settings → Pages → Source → GitHub Actions** wählen. Der Workflow
+  veröffentlicht bei einem Push auf `main` ausschließlich die fünf Webdateien.
+  Das Ziel-Repository und seine Sichtbarkeit müssen vor der Veröffentlichung feststehen.
+
+## Bücher und Online-Ausgaben
+
+Die drei mitgelieferten Karten sind keine Buchauszüge. Ihre Werte stammen aus einem
+echten Decision-1-Testlauf. Die Website ruft kein Modell auf und braucht keinen Schlüssel.
+Die Vorbewertung ist bis zum Ersturteil in der Oberfläche verborgen, nicht vor den
+Entwicklerwerkzeugen des Browsers geschützt.
+
+1. Originaldatei bzw. Online-Quelle und Nutzungsrechte prüfen. Vor der Verarbeitung die
+   konkrete Freigabe für Microsoft Content Understanding und Decision-1 einholen.
+2. Abschnitte mit Content Understanding vorbereiten. Original, Ausgabe/URL, Seiten oder
+   Abschnittsanker, Rohantworten und Fehler im privaten Arbeitsbestand aufbewahren.
+3. Freigegebene Abschnitte mit Decision-1 vorbewerten: je eine `choice`-Frage für
+   Missionspassung (`voll`, `teil`, `nicht`) und Relevanz (`hoch`, `gering`, `keine`).
+   Beide Verteilungen sowie den Stand des Maßstabs übernehmen; bei Fehlern
+   `"model": {"status": "unavailable", "reason": "…"}` statt erfundener Werte verwenden.
+4. Ein JSON-Paket nach dem Muster von [examples.json](./examples.json) im Browser importieren.
+   IDs müssen eindeutig sein. Importierte Texte und Urteile bleiben in diesem Browser;
+   beim Löschen der Website-Daten gehen sie verloren. Der Export enthält keine Abschnittstexte.
+
+Keine privaten Bücher, Pakete, Rohantworten oder Schlüssel ins Repository legen. Die
+Vorbereitung und Batch-Bewertung von Buchbeständen laufen außerhalb der Website und sind
+nicht automatisiert.

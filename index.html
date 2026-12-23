@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dialogkompass · Forum Dialog</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><span>FORUM DIALOG / LESEWERKSTATT</span><h1>Dialogkompass</h1></header>
+  <main>
+    <div class="progress"><p id="position"></p><p id="completed"></p></div>
+    <article class="card" aria-labelledby="card-title">
+      <h2 id="card-title" tabindex="-1">Textabschnitt</h2>
+      <blockquote id="excerpt"></blockquote>
+      <p id="source"></p>
+    </article>
+    <form id="review">
+      <fieldset><legend>1. Wie gut passt der Text zur Mission?</legend><div id="fit" class="choices"></div></fieldset>
+      <fieldset><legend>2. Wie relevant ist der Inhalt für unsere Arbeit?</legend><div id="relevance" class="choices"></div></fieldset>
+      <button type="submit" id="submit" class="primary">Urteil abgeben</button>
+    </form>
+    <section id="comparison" class="comparison" hidden aria-labelledby="comparison-title">
+      <h2 id="comparison-title" tabindex="-1">Vorbewertung von Decision‑1</h2>
+      <div id="model"></div>
+      <p id="history"></p>
+    </section>
+    <nav aria-label="Karten"><button id="previous" type="button">← Zurück</button><button id="next" type="button">Weiter →</button></nav>
+    <p id="status" role="status"></p>
+    <details>
+      <summary>Bewertungsmaßstab</summary>
+      <p>Forum Dialog bringt Menschen unterschiedlicher Überzeugungen zusammen und fördert friedliches Zusammenleben. Grundlage: <a href="https://www.forumdialog.org/ueber-uns/">öffentliche Selbstdarstellung</a>.</p>
+      <ol>
+        <li>Menschen in konstruktiver Dialogpraxis ausbilden.</li>
+        <li>Menschen und Institutionen durch Dialog vernetzen.</li>
+        <li>Die Hizmet-Bewegung sichtbar machen und ihren Bezug zur Dialogarbeit sachlich vermitteln.</li>
+        <li>Neue Konzepte entwickeln, die den Zugang zum Dialog erleichtern.</li>
+      </ol>
+      <p><strong>Passung:</strong> Direkt zu mindestens einem Ziel beitragen und keinem wesentlich widersprechen; nur indirekt oder gemischt beitragen; oder keinen positiven Beitrag leisten.</p>
+      <p><strong>Relevanz:</strong> Direkt für Dialogbildung oder Projektarbeit nutzbar, nur ergänzend nützlich oder ohne erkennbaren Nutzen. Thematische Nähe allein genügt nicht.</p>
+    </details>
+    <details>
+      <summary>Daten importieren und Urteile exportieren</summary>
+      <p>Die Startkarten sind eigens erstellte Beispiele. Import und Urteile bleiben in diesem Browser. Der Export enthält Urteile und Quellenangaben, aber keine Abschnittstexte.</p>
+      <label for="batch">Vorbereitetes JSON-Kartenpaket hinzufügen</label>
+      <input id="batch" type="file" accept=".json,application/json">
+      <button id="export" type="button">Urteile als JSON herunterladen</button>
+    </details>
+  </main>
+</body>
+</html>
